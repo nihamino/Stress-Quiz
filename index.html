@@ -68,6 +68,11 @@
     margin:0 0 14px;
   }
 
+  .eyebrow.live{
+    color:var(--green);
+    opacity:0.9;
+  }
+
   h1{
     font-family:'Fraunces', serif;
     font-weight:600;
@@ -93,7 +98,6 @@
     opacity:0.85;
   }
 
-  /* Compass icon */
   .compass-wrap{
     display:flex;
     justify-content:center;
@@ -120,11 +124,20 @@
     stroke-linecap:round;
   }
 
+  .compass-needle.spinning{
+    animation:spin 1.4s linear infinite;
+    transition:none;
+  }
+
+  @keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+
   .compass-dot{
     transition:fill 0.4s ease;
   }
 
-  /* Buttons */
   .btn{
     font-family:'Work Sans', sans-serif;
     font-weight:600;
@@ -159,7 +172,6 @@
     border-color:var(--ink);
   }
 
-  /* Progress */
   .progress-row{
     display:flex;
     align-items:center;
@@ -189,7 +201,6 @@
     white-space:nowrap;
   }
 
-  /* Question */
   .question-text{
     font-family:'Fraunces', serif;
     font-weight:500;
@@ -239,17 +250,6 @@
   .option:hover .option-marker{
     background:var(--pink);
     border-color:var(--pink);
-  }
-
-  /* Result */
-  .result-tag{
-    display:inline-block;
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:0.04em;
-    padding:6px 14px;
-    border-radius:99px;
-    margin-bottom:18px;
   }
 
   .result-name{
@@ -303,6 +303,21 @@
     margin:0;
   }
 
+  .loading-text{
+    text-align:center;
+    font-size:15px;
+    opacity:0.6;
+    margin-top:8px;
+  }
+
+  .error-box{
+    background:#fbe5e5;
+    border-radius:14px;
+    padding:18px 20px;
+    font-size:15px;
+    margin-bottom:18px;
+  }
+
   @media (max-width:480px){
     .card{padding:34px 24px;}
     h1{font-size:28px;}
@@ -320,100 +335,65 @@ const questions = [
   {
     text: "Wie sieht dein typischer Montagmorgen aus?",
     options: [
-      { label: "Ich bin schon mitten in der ersten Aufgabe, bevor ich richtig wach bin.", type: "auto" },
-      { label: "Ich checke als Erstes, was die anderen heute von mir brauchen.", type: "unverz" },
-      { label: "Ich gehe den Plan für die Woche nochmal durch, damit auch alles passt.", type: "perfekt" },
-      { label: "Ich frage mich kurz, worauf ich mich heute eigentlich freue.", type: "suche" }
+      "Ich bin schon mitten in der ersten Aufgabe, bevor ich richtig wach bin.",
+      "Ich checke als Erstes, was die anderen heute von mir brauchen.",
+      "Ich gehe den Plan für die Woche nochmal durch, damit auch alles passt.",
+      "Ich frage mich kurz, worauf ich mich heute eigentlich freue."
     ]
   },
   {
     text: "Ein Tag ganz ohne Plan. Was macht das mit dir?",
     options: [
-      { label: "Ich finde garantiert trotzdem was zu tun.", type: "auto" },
-      { label: "Ich nutze ihn, um für andere da zu sein.", type: "unverz" },
-      { label: "Ich nutze ihn, um Dinge nochmal zu verbessern.", type: "perfekt" },
-      { label: "Ich brauche eine Weile, bis ich weiß, was ich damit anfange.", type: "suche" }
+      "Ich finde garantiert trotzdem was zu tun.",
+      "Ich nutze ihn, um für andere da zu sein.",
+      "Ich nutze ihn, um Dinge nochmal zu verbessern.",
+      "Ich brauche eine Weile, bis ich weiß, was ich damit anfange."
     ]
   },
   {
     text: "Woran denkst du kurz bevor du einschläfst?",
     options: [
-      { label: "An das, was morgen ansteht.", type: "auto" },
-      { label: "Ob es allen, um die ich mich kümmere, gut geht.", type: "unverz" },
-      { label: "Was heute gut lief und was ich noch optimieren will.", type: "perfekt" },
-      { label: "An die Frage, ob das hier gerade wirklich mein Leben ist.", type: "suche" }
+      "An das, was morgen ansteht.",
+      "Ob es allen, um die ich mich kümmere, gut geht.",
+      "Was heute gut lief und was ich noch optimieren will.",
+      "An die Frage, ob das hier gerade wirklich mein Leben ist."
     ]
   },
   {
     text: "Eine Freundin sagt: „Mach doch mal eine Pause.“ Deine erste Reaktion?",
     options: [
-      { label: "Mach ich, gleich nach der nächsten Aufgabe.", type: "auto" },
-      { label: "Erst wenn ich weiß, dass es allen anderen gut geht.", type: "unverz" },
-      { label: "Mach ich, sobald das hier fertig ist.", type: "perfekt" },
-      { label: "Gute Frage. Wovon eigentlich?", type: "suche" }
+      "Mach ich, gleich nach der nächsten Aufgabe.",
+      "Erst wenn ich weiß, dass es allen anderen gut geht.",
+      "Mach ich, sobald das hier fertig ist.",
+      "Gute Frage. Wovon eigentlich?"
     ]
   },
   {
     text: "Was fällt dir am schwersten?",
     options: [
-      { label: "Wirklich abzuschalten.", type: "auto" },
-      { label: "Nein zu sagen.", type: "unverz" },
-      { label: "Etwas so stehen zu lassen, wie es ist.", type: "perfekt" },
-      { label: "Mich für eine Richtung zu entscheiden.", type: "suche" }
+      "Wirklich abzuschalten.",
+      "Nein zu sagen.",
+      "Etwas so stehen zu lassen, wie es ist.",
+      "Mich für eine Richtung zu entscheiden."
     ]
   },
   {
     text: "Wenn du an die nächsten fünf Jahre denkst…",
     options: [
-      { label: "…weiß ich ehrlich gesagt nicht, wann ich zuletzt darüber nachgedacht habe.", type: "auto" },
-      { label: "…hoffe ich vor allem, dass es allen, die mir wichtig sind, gut geht.", type: "unverz" },
-      { label: "…will ich endlich das Gefühl haben, dass alles passt.", type: "perfekt" },
-      { label: "…weiß ich nicht, wo ich eigentlich hinwill.", type: "suche" }
+      "…weiß ich ehrlich gesagt nicht, wann ich zuletzt darüber nachgedacht habe.",
+      "…hoffe ich vor allem, dass es allen, die mir wichtig sind, gut geht.",
+      "…will ich endlich das Gefühl haben, dass alles passt.",
+      "…weiß ich nicht, wo ich eigentlich hinwill."
     ]
   }
 ];
 
-const results = {
-  auto: {
-    name: "Der Autopilot",
-    tagline: "Du läufst, aber niemand fragt, wohin.",
-    diagnosis: "Du funktionierst. Du lieferst, erledigst, hakst ab. Aber wann hast du das letzte Mal selbst entschieden, was als Nächstes kommt, statt nur zu reagieren? Dein Stress kommt nicht von einer einzelnen Sache. Er kommt davon, dass du nie aufhörst.",
-    tip: "Trag 20 Minuten ohne Aufgabe fest in deinen Kalender ein. Nicht als Belohnung danach, sondern als Termin, den du genauso behandelst wie ein Meeting.",
-    color: "var(--blue)",
-    angle: 0
-  },
-  unverz: {
-    name: "Die Unverzichtbare",
-    tagline: "Alle wissen, dass sie sich auf dich verlassen können. Nur du nicht.",
-    diagnosis: "Du hältst alles zusammen. Familie, Job, Freundschaften, überall bist du die, die es regelt. Nur auf deiner eigenen Liste kommst du selbst nicht vor. Dein Stress kommt davon, dass du ständig für andere entscheidest, aber selten für dich.",
-    tip: "Sag diese Woche einmal Nein zu etwas, das du sonst automatisch übernommen hättest. Ohne Erklärung hinterherzuschieben.",
-    color: "var(--pink)",
-    angle: 90
-  },
-  perfekt: {
-    name: "Die Perfektionistin",
-    tagline: "Nichts ist je fertig genug, auch wenn es das längst ist.",
-    diagnosis: "Du siehst zuerst, was noch fehlt, nie, was schon da ist. Dein Stress kommt nicht von außen. Er kommt von dem Maßstab, den du an dich selbst anlegst, und den sonst niemand kennt.",
-    tip: "Lass diese Woche eine Sache bewusst bei 80 Prozent stehen. Schreib danach auf, was passiert ist. Vermutlich: nichts.",
-    color: "var(--green)",
-    angle: 180
-  },
-  suche: {
-    name: "Die Suchende",
-    tagline: "Du funktionierst auch, nur weißt du nicht mehr, wofür.",
-    diagnosis: "Irgendwo unterwegs hast du aus den Augen verloren, was du wirklich willst. Dein Stress kommt nicht von zu viel auf der Liste. Er kommt davon, dass du nicht mehr weißt, welche Liste die richtige ist.",
-    tip: "Schreib drei Sätze auf, die mit „Ich will“ beginnen. Nicht überlegen, einfach hinschreiben, was zuerst kommt.",
-    color: "#c9a200",
-    angle: 270
-  }
-};
-
 let current = 0;
-let scores = { auto: 0, unverz: 0, perfekt: 0, suche: 0 };
+let answers = [];
 
 const app = document.getElementById('app');
 
-function compassSVG(needleColor, angle, dotColor){
+function compassSVG(needleColor, angle, dotColor, spinning){
   return `
   <svg width="140" height="140" viewBox="0 0 140 140">
     <circle class="compass-ring" cx="70" cy="70" r="56"></circle>
@@ -421,8 +401,8 @@ function compassSVG(needleColor, angle, dotColor){
     <line class="compass-tick" x1="70" y1="118" x2="70" y2="126"></line>
     <line class="compass-tick" x1="14" y1="70" x2="22" y2="70"></line>
     <line class="compass-tick" x1="118" y1="70" x2="126" y2="70"></line>
-    <line class="compass-needle" x1="70" y1="70" x2="70" y2="26"
-      style="transform:rotate(${angle}deg); stroke:${needleColor};"></line>
+    <line class="compass-needle ${spinning ? 'spinning' : ''}" x1="70" y1="70" x2="70" y2="26"
+      style="${spinning ? '' : 'transform:rotate(' + angle + 'deg);'} stroke:${needleColor};"></line>
     <circle class="compass-dot" cx="70" cy="70" r="5" style="fill:${dotColor};"></circle>
   </svg>`;
 }
@@ -430,15 +410,15 @@ function compassSVG(needleColor, angle, dotColor){
 function renderIntro(){
   app.innerHTML = `
     <div class="card">
-      <div class="compass-wrap">${compassSVG('var(--ink)', 0, 'var(--ink)')}</div>
-      <p class="eyebrow">Stress-Check</p>
+      <div class="compass-wrap">${compassSVG('var(--ink)', -8, 'var(--ink)', false)}</div>
+      <p class="eyebrow live">Dein individueller Stresstest</p>
       <h1>Woher kommt dein <em>Stress</em> wirklich?</h1>
-      <p class="lede">Du funktionierst, das ist offensichtlich. Die Frage ist, was dich antreibt und was dich kostet. Sechs kurze Fragen, ehrliche Antworten, und am Ende weißt du nicht nur, wie hoch dein Stresslevel ist, sondern auch, woher er kommt.</p>
+      <p class="lede">Du funktionierst, das ist offensichtlich. Die Frage ist, was dich antreibt und was dich kostet. Sechs kurze Fragen, ehrliche Antworten, und am Ende entsteht eine Auswertung, die genau zu deinen Antworten passt.</p>
       <button class="btn btn-primary" id="start-btn">Quiz starten</button>
     </div>`;
   document.getElementById('start-btn').onclick = () => {
     current = 0;
-    scores = { auto: 0, unverz: 0, perfekt: 0, suche: 0 };
+    answers = [];
     renderQuestion();
   };
 }
@@ -457,7 +437,7 @@ function renderQuestion(){
         ${q.options.map((opt, i) => `
           <button class="option" data-index="${i}">
             <span class="option-marker"></span>
-            <span>${opt.label}</span>
+            <span>${opt}</span>
           </button>`).join('')}
       </div>
     </div>`;
@@ -465,35 +445,59 @@ function renderQuestion(){
   document.querySelectorAll('.option').forEach(btn => {
     btn.onclick = () => {
       const idx = parseInt(btn.dataset.index, 10);
-      const type = q.options[idx].type;
-      scores[type]++;
+      answers.push({ frage: q.text, antwort: q.options[idx] });
       current++;
       if (current < questions.length){
         renderQuestion();
       } else {
-        renderResult();
+        renderLoadingAndFetch();
       }
     };
   });
 }
 
-function renderResult(){
-  let topType = 'auto';
-  let topScore = -1;
-  Object.keys(scores).forEach(type => {
-    if (scores[type] > topScore){
-      topScore = scores[type];
-      topType = type;
-    }
-  });
+function renderLoadingAndFetch(){
+  app.innerHTML = `
+    <div class="card">
+      <div class="compass-wrap">${compassSVG('var(--pink)', 0, 'var(--pink)', true)}</div>
+      <p class="loading-text">Deine Auswertung wird gerade geschrieben…</p>
+    </div>`;
+  fetchResult();
+}
 
-  const r = results[topType];
+async function fetchResult(){
+  const userContent = answers.map((a, i) => `Frage ${i+1}: ${a.frage}\nAntwort: ${a.antwort}`).join('\n\n');
+
+  try {
+    const response = await fetch("/.netlify/functions/stress-result", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content: userContent })
+    });
+
+    if (!response.ok) throw new Error("Server hat einen Fehler gemeldet");
+
+    const parsed = await response.json();
+    renderResult(parsed);
+  } catch (err){
+    renderError();
+  }
+}
+
+function angleFromText(text){
+  let sum = 0;
+  for (let i = 0; i < text.length; i++){ sum += text.charCodeAt(i); }
+  return sum % 360;
+}
+
+function renderResult(r){
+  const angle = angleFromText(r.typname || "");
 
   app.innerHTML = `
     <div class="card">
-      <div class="compass-wrap">${compassSVG(r.color, r.angle, r.color)}</div>
-      <p class="eyebrow" style="text-align:center;">Dein Ergebnis</p>
-      <h1 class="result-name" style="text-align:center;">${r.name}</h1>
+      <div class="compass-wrap">${compassSVG('var(--pink)', angle, 'var(--pink)', false)}</div>
+      <p class="eyebrow live" style="text-align:center;">Deine individuelle Auswertung</p>
+      <h1 class="result-name" style="text-align:center;">${r.typname}</h1>
       <p class="result-tagline" style="text-align:center;">${r.tagline}</p>
       <p>${r.diagnosis}</p>
       <div class="tip-box">
@@ -504,6 +508,16 @@ function renderResult(){
     </div>`;
 
   document.getElementById('restart-btn').onclick = renderIntro;
+}
+
+function renderError(){
+  app.innerHTML = `
+    <div class="card">
+      <p class="eyebrow">Hoppla</p>
+      <div class="error-box">Die Verbindung zu Claude hat gerade nicht geklappt. Das passiert manchmal kurzzeitig, versuch es einfach nochmal.</div>
+      <button class="btn btn-primary" id="retry-btn">Nochmal versuchen</button>
+    </div>`;
+  document.getElementById('retry-btn').onclick = renderLoadingAndFetch;
 }
 
 renderIntro();
