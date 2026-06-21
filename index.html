@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woher kommt dein Stress wirklich?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b3935;
+    --paper:#fbf8f7;
+    --lavender:#e2d1e4;
+    --mint:#d0e4d6;
+    --skyblue:#d8ecf0;
+    --pink:#d395bd;
+    --green:#68af8e;
+    --blue:#a3d0eb;
+    --yellow:#f3e305;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, var(--skyblue) 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, var(--mint) 0%, transparent 50%),
+      var(--lavender);
+  }
+
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+
+  #app{
+    width:100%;
+    max-width:600px;
+  }
+
+  .card{
+    background:var(--paper);
+    border-radius:24px;
+    padding:48px 40px;
+    box-shadow:0 30px 60px -25px rgba(11,57,53,0.35);
+    animation:rise 0.5s ease both;
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    opacity:0.55;
+    margin:0 0 14px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:34px;
+    line-height:1.18;
+    margin:0 0 18px;
+  }
+
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--green);
+  }
+
+  p{
+    font-size:16px;
+    line-height:1.65;
+    margin:0 0 16px;
+  }
+
+  .lede{
+    font-size:17px;
+    opacity:0.85;
+  }
+
+  /* Compass icon */
+  .compass-wrap{
+    display:flex;
+    justify-content:center;
+    margin:8px 0 28px;
+  }
+
+  .compass-ring{
+    fill:none;
+    stroke:var(--ink);
+    stroke-opacity:0.18;
+    stroke-width:1.5;
+  }
+
+  .compass-tick{
+    stroke:var(--ink);
+    stroke-opacity:0.3;
+    stroke-width:1.5;
+  }
+
+  .compass-needle{
+    transform-origin:70px 70px;
+    transition:transform 1.1s cubic-bezier(.34,1.4,.4,1), stroke 0.4s ease;
+    stroke-width:3;
+    stroke-linecap:round;
+  }
+
+  .compass-dot{
+    transition:fill 0.4s ease;
+  }
+
+  /* Buttons */
+  .btn{
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    border:none;
+    border-radius:14px;
+    padding:16px 28px;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary{
+    background:var(--green);
+    color:var(--paper);
+    width:100%;
+  }
+
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 20px -10px rgba(104,175,142,0.6);
+  }
+
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid rgba(11,57,53,0.25);
+    width:100%;
+    margin-top:14px;
+  }
+
+  .btn-ghost:hover{
+    border-color:var(--ink);
+  }
+
+  /* Progress */
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+  }
+
+  .progress-track{
+    flex:1;
+    height:6px;
+    border-radius:99px;
+    background:rgba(11,57,53,0.12);
+    overflow:hidden;
+  }
+
+  .progress-fill{
+    height:100%;
+    background:var(--pink);
+    border-radius:99px;
+    transition:width 0.4s ease;
+  }
+
+  .progress-label{
+    font-size:13px;
+    font-weight:500;
+    opacity:0.6;
+    white-space:nowrap;
+  }
+
+  /* Question */
+  .question-text{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:24px;
+    line-height:1.35;
+    margin:0 0 28px;
+  }
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .option{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-align:left;
+    width:100%;
+    background:transparent;
+    border:1.5px solid rgba(11,57,53,0.15);
+    border-radius:14px;
+    padding:16px 18px;
+    font-family:'Work Sans', sans-serif;
+    font-size:15.5px;
+    line-height:1.45;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+
+  .option:hover{
+    border-color:var(--pink);
+    background:rgba(211,149,189,0.08);
+    transform:translateX(2px);
+  }
+
+  .option-marker{
+    flex:none;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:1.5px solid rgba(11,57,53,0.3);
+  }
+
+  .option:hover .option-marker{
+    background:var(--pink);
+    border-color:var(--pink);
+  }
+
+  /* Result */
+  .result-tag{
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    padding:6px 14px;
+    border-radius:99px;
+    margin-bottom:18px;
+  }
+
+  .result-name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:32px;
+    line-height:1.2;
+    margin:0 0 6px;
+  }
+
+  .result-tagline{
+    font-style:italic;
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:17px;
+    opacity:0.75;
+    margin:0 0 22px;
+  }
+
+  .tip-box{
+    background:var(--mint);
+    border-radius:16px;
+    padding:22px 24px;
+    margin:24px 0 8px;
+    position:relative;
+  }
+
+  .tip-box::before{
+    content:"";
+    position:absolute;
+    top:-6px;
+    left:22px;
+    width:34px;
+    height:6px;
+    background:var(--yellow);
+    border-radius:99px;
+  }
+
+  .tip-label{
+    font-size:12.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    opacity:0.6;
+    margin:0 0 8px;
+  }
+
+  .tip-text{
+    font-size:16px;
+    font-weight:500;
+    margin:0;
+  }
+
+  @media (max-width:480px){
+    .card{padding:34px 24px;}
+    h1{font-size:28px;}
+    .question-text{font-size:21px;}
+    .result-name{font-size:27px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const questions = [
+  {
+    text: "Wie sieht dein typischer Montagmorgen aus?",
+    options: [
+      { label: "Ich bin schon mitten in der ersten Aufgabe, bevor ich richtig wach bin.", type: "auto" },
+      { label: "Ich checke als Erstes, was die anderen heute von mir brauchen.", type: "unverz" },
+      { label: "Ich gehe den Plan für die Woche nochmal durch, damit auch alles passt.", type: "perfekt" },
+      { label: "Ich frage mich kurz, worauf ich mich heute eigentlich freue.", type: "suche" }
+    ]
+  },
+  {
+    text: "Ein Tag ganz ohne Plan. Was macht das mit dir?",
+    options: [
+      { label: "Ich finde garantiert trotzdem was zu tun.", type: "auto" },
+      { label: "Ich nutze ihn, um für andere da zu sein.", type: "unverz" },
+      { label: "Ich nutze ihn, um Dinge nochmal zu verbessern.", type: "perfekt" },
+      { label: "Ich brauche eine Weile, bis ich weiß, was ich damit anfange.", type: "suche" }
+    ]
+  },
+  {
+    text: "Woran denkst du kurz bevor du einschläfst?",
+    options: [
+      { label: "An das, was morgen ansteht.", type: "auto" },
+      { label: "Ob es allen, um die ich mich kümmere, gut geht.", type: "unverz" },
+      { label: "Was heute gut lief und was ich noch optimieren will.", type: "perfekt" },
+      { label: "An die Frage, ob das hier gerade wirklich mein Leben ist.", type: "suche" }
+    ]
+  },
+  {
+    text: "Eine Freundin sagt: „Mach doch mal eine Pause.“ Deine erste Reaktion?",
+    options: [
+      { label: "Mach ich, gleich nach der nächsten Aufgabe.", type: "auto" },
+      { label: "Erst wenn ich weiß, dass es allen anderen gut geht.", type: "unverz" },
+      { label: "Mach ich, sobald das hier fertig ist.", type: "perfekt" },
+      { label: "Gute Frage. Wovon eigentlich?", type: "suche" }
+    ]
+  },
+  {
+    text: "Was fällt dir am schwersten?",
+    options: [
+      { label: "Wirklich abzuschalten.", type: "auto" },
+      { label: "Nein zu sagen.", type: "unverz" },
+      { label: "Etwas so stehen zu lassen, wie es ist.", type: "perfekt" },
+      { label: "Mich für eine Richtung zu entscheiden.", type: "suche" }
+    ]
+  },
+  {
+    text: "Wenn du an die nächsten fünf Jahre denkst…",
+    options: [
+      { label: "…weiß ich ehrlich gesagt nicht, wann ich zuletzt darüber nachgedacht habe.", type: "auto" },
+      { label: "…hoffe ich vor allem, dass es allen, die mir wichtig sind, gut geht.", type: "unverz" },
+      { label: "…will ich endlich das Gefühl haben, dass alles passt.", type: "perfekt" },
+      { label: "…weiß ich nicht, wo ich eigentlich hinwill.", type: "suche" }
+    ]
+  }
+];
+
+const results = {
+  auto: {
+    name: "Der Autopilot",
+    tagline: "Du läufst, aber niemand fragt, wohin.",
+    diagnosis: "Du funktionierst. Du lieferst, erledigst, hakst ab. Aber wann hast du das letzte Mal selbst entschieden, was als Nächstes kommt, statt nur zu reagieren? Dein Stress kommt nicht von einer einzelnen Sache. Er kommt davon, dass du nie aufhörst.",
+    tip: "Trag 20 Minuten ohne Aufgabe fest in deinen Kalender ein. Nicht als Belohnung danach, sondern als Termin, den du genauso behandelst wie ein Meeting.",
+    color: "var(--blue)",
+    angle: 0
+  },
+  unverz: {
+    name: "Die Unverzichtbare",
+    tagline: "Alle wissen, dass sie sich auf dich verlassen können. Nur du nicht.",
+    diagnosis: "Du hältst alles zusammen. Familie, Job, Freundschaften, überall bist du die, die es regelt. Nur auf deiner eigenen Liste kommst du selbst nicht vor. Dein Stress kommt davon, dass du ständig für andere entscheidest, aber selten für dich.",
+    tip: "Sag diese Woche einmal Nein zu etwas, das du sonst automatisch übernommen hättest. Ohne Erklärung hinterherzuschieben.",
+    color: "var(--pink)",
+    angle: 90
+  },
+  perfekt: {
+    name: "Die Perfektionistin",
+    tagline: "Nichts ist je fertig genug, auch wenn es das längst ist.",
+    diagnosis: "Du siehst zuerst, was noch fehlt, nie, was schon da ist. Dein Stress kommt nicht von außen. Er kommt von dem Maßstab, den du an dich selbst anlegst, und den sonst niemand kennt.",
+    tip: "Lass diese Woche eine Sache bewusst bei 80 Prozent stehen. Schreib danach auf, was passiert ist. Vermutlich: nichts.",
+    color: "var(--green)",
+    angle: 180
+  },
+  suche: {
+    name: "Die Suchende",
+    tagline: "Du funktionierst auch, nur weißt du nicht mehr, wofür.",
+    diagnosis: "Irgendwo unterwegs hast du aus den Augen verloren, was du wirklich willst. Dein Stress kommt nicht von zu viel auf der Liste. Er kommt davon, dass du nicht mehr weißt, welche Liste die richtige ist.",
+    tip: "Schreib drei Sätze auf, die mit „Ich will“ beginnen. Nicht überlegen, einfach hinschreiben, was zuerst kommt.",
+    color: "#c9a200",
+    angle: 270
+  }
+};
+
+let current = 0;
+let scores = { auto: 0, unverz: 0, perfekt: 0, suche: 0 };
+
+const app = document.getElementById('app');
+
+function compassSVG(needleColor, angle, dotColor){
+  return `
+  <svg width="140" height="140" viewBox="0 0 140 140">
+    <circle class="compass-ring" cx="70" cy="70" r="56"></circle>
+    <line class="compass-tick" x1="70" y1="14" x2="70" y2="22"></line>
+    <line class="compass-tick" x1="70" y1="118" x2="70" y2="126"></line>
+    <line class="compass-tick" x1="14" y1="70" x2="22" y2="70"></line>
+    <line class="compass-tick" x1="118" y1="70" x2="126" y2="70"></line>
+    <line class="compass-needle" x1="70" y1="70" x2="70" y2="26"
+      style="transform:rotate(${angle}deg); stroke:${needleColor};"></line>
+    <circle class="compass-dot" cx="70" cy="70" r="5" style="fill:${dotColor};"></circle>
+  </svg>`;
+}
+
+function renderIntro(){
+  app.innerHTML = `
+    <div class="card">
+      <div class="compass-wrap">${compassSVG('var(--ink)', 0, 'var(--ink)')}</div>
+      <p class="eyebrow">Stress-Check</p>
+      <h1>Woher kommt dein <em>Stress</em> wirklich?</h1>
+      <p class="lede">Du funktionierst, das ist offensichtlich. Die Frage ist, was dich antreibt und was dich kostet. Sechs kurze Fragen, ehrliche Antworten, und am Ende weißt du nicht nur, wie hoch dein Stresslevel ist, sondern auch, woher er kommt.</p>
+      <button class="btn btn-primary" id="start-btn">Quiz starten</button>
+    </div>`;
+  document.getElementById('start-btn').onclick = () => {
+    current = 0;
+    scores = { auto: 0, unverz: 0, perfekt: 0, suche: 0 };
+    renderQuestion();
+  };
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  const pct = Math.round((current / questions.length) * 100);
+  app.innerHTML = `
+    <div class="card">
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="progress-label">Frage ${current + 1} von ${questions.length}</div>
+      </div>
+      <p class="question-text">${q.text}</p>
+      <div class="options">
+        ${q.options.map((opt, i) => `
+          <button class="option" data-index="${i}">
+            <span class="option-marker"></span>
+            <span>${opt.label}</span>
+          </button>`).join('')}
+      </div>
+    </div>`;
+
+  document.querySelectorAll('.option').forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.dataset.index, 10);
+      const type = q.options[idx].type;
+      scores[type]++;
+      current++;
+      if (current < questions.length){
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    };
+  });
+}
+
+function renderResult(){
+  let topType = 'auto';
+  let topScore = -1;
+  Object.keys(scores).forEach(type => {
+    if (scores[type] > topScore){
+      topScore = scores[type];
+      topType = type;
+    }
+  });
+
+  const r = results[topType];
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="compass-wrap">${compassSVG(r.color, r.angle, r.color)}</div>
+      <p class="eyebrow" style="text-align:center;">Dein Ergebnis</p>
+      <h1 class="result-name" style="text-align:center;">${r.name}</h1>
+      <p class="result-tagline" style="text-align:center;">${r.tagline}</p>
+      <p>${r.diagnosis}</p>
+      <div class="tip-box">
+        <p class="tip-label">Dein Schritt für diese Woche</p>
+        <p class="tip-text">${r.tip}</p>
+      </div>
+      <button class="btn btn-ghost" id="restart-btn">Quiz nochmal machen</button>
+    </div>`;
+
+  document.getElementById('restart-btn').onclick = renderIntro;
+}
+
+renderIntro();
+</script>
+</body>
+</html>
